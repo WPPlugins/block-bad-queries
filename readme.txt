@@ -10,9 +10,10 @@ Author URI: https://plugin-planet.com/
 Contributors: specialk, aldolat, WpBlogHost, jameswilkes, juliobox, lernerconsult
 Donate link: https://m0n.co/donate
 Requires at least: 4.1
-Tested up to: 4.8
-Stable tag: 20170730
-Version: 20170730
+Tested up to: 4.9
+Stable tag: 20171019
+Version: 20171019
+Requires PHP: 5.2
 Text Domain: block-bad-queries
 Domain Path: /languages
 License: GPLv2 or later
@@ -137,6 +138,11 @@ Nope! BBQ is available in the following flavors:
 So you can check out the Standalone PHP Script for sites that are not running WordPress.
 
 
+**Do you offer any other security plugins?**
+
+Yes, check out [Blackhole for Bad Bots](https://wordpress.org/plugins/blackhole-bad-bots/) to protect your site against bad bots. I also have a [video course on WordPress security](https://m0n.co/securewp), for more plugin recommendations and lots of tips and tricks.
+
+
 **Got a question?**
 
 Send any questions or feedback via my [contact form](https://perishablepress.com/contact/).
@@ -164,6 +170,15 @@ Links, tweets and likes also appreciated. Thank you! :)
 
 
 == Changelog ==
+
+**2017/10/19**
+
+* Changes `\/\.tar` to `\.tar` in Request patterns
+* Changes `\/\.bash` to `\.bash` in Request patterns
+* Adds new User Agent patterns: `shellshock`, `md5sum`, `\/bin\/bash`
+* Adds new Request patterns: `@@`, `@eval`, `\/file\:`, `\/php\:`, `\.cmd`, `\.bat`, `\.htacc`, `\.htpas`, `\.pass`, `usr\/bin\/perl`, `var\/lib\/php`, `wp-config\.php`
+* Adds new Query String patterns: `@@`, `\(0x`, `0x3c62723e`, `\(\)\}`, `\:\;\}\;`, `\;\!--\=`, `@eval`, `eval\(`, `base64_`, `UNION(.*)SELECT`, `\/config\.`, `\/wwwroot`, `\/makefile`, `\$_session`, `\$_request`, `\$_env`, `\$_server`, `\$_post`, `\$_get`, `phpinfo\(`, `shell_exec\(`, `file_get_contents`, `allow_url_include`, `disable_functions`, `auto_prepend_file`, `open_basedir`, `(benchmark|sleep)(\s|%20)*\(`
+* Tests on WordPress 4.9
 
 **2017/07/30**
 
