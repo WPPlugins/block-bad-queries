@@ -11,8 +11,8 @@ Contributors: specialk, aldolat, WpBlogHost, jameswilkes, juliobox, lernerconsul
 Donate link: https://m0n.co/donate
 Requires at least: 4.1
 Tested up to: 4.9
-Stable tag: 20171019
-Version: 20171019
+Stable tag: 20171101
+Version: 20171101
 Requires PHP: 5.2
 Text Domain: block-bad-queries
 Domain Path: /languages
@@ -102,9 +102,9 @@ I recently recorded a video tutorial series for Lynda.com on [how to secure Word
 Nope, just install and relax knowing that BBQ is protecting your site from bad URL requests.
 
 
-**I just installed this plugin and I don’t see NO MENU or any Settings whatsoever? Where is the settings?**
+**I don't see any Settings whatsoever? Where is the settings?**
 
-No settings page needed for BBQ! Everything is done automatically behind the scenes. Zero configuration required. The free version of BBQ is strictly plug-n-play, set-it-and-forget-it, with no settings to configure whatsoever. Just install, activate, and enjoy better security and robust protection against malicious requests. The Pro version of BBQ is just as fast and simple to use, but is much more powerful and includes robust settings to customize and fine-tune your firewall.
+No settings needed for BBQ! Everything is done automatically behind the scenes. Zero configuration required. The free version of BBQ is strictly plug-n-play, set-it-and-forget-it, with no settings to configure whatsoever. Just install, activate, and enjoy better security and robust protection against malicious requests. The Pro version of BBQ is just as fast and simple to use, but is much more powerful and includes robust settings to customize and fine-tune your firewall.
 
 
 **Is BBQ free version compatible with Wordfence? Does it makes sense to use both?**
@@ -170,6 +170,11 @@ Links, tweets and likes also appreciated. Thank you! :)
 
 
 == Changelog ==
+
+**2017/11/01**
+
+* Updates readme.txt :)
+* Tests on WordPress 4.9
 
 **2017/10/19**
 
@@ -315,5 +320,3 @@ Links, tweets and likes also appreciated. Thank you! :)
 * 2011/02/21 - Updated readme.txt file
 * 2009/12/30 - Added check for admin users
 * 2009/12/30 - Additional request strings added
-
-
