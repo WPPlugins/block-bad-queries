@@ -10,9 +10,9 @@ Author URI: https://plugin-planet.com/
 Contributors: specialk, aldolat, WpBlogHost, jameswilkes, juliobox, lernerconsult
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
-Tested up to: 5.0
-Stable tag: 20181117
-Version: 20181117
+Tested up to: 5.1
+Stable tag: 20190220
+Version: 20190220
 Requires PHP: 5.2
 Text Domain: block-bad-queries
 Domain Path: /languages
@@ -188,11 +188,15 @@ Links, tweets and likes also appreciated. Thank you! :)
 
 == Changelog ==
 
+**2019/02/20**
+
+* Tests on WordPress 5.1
+
 **2018/11/17**
 
 * Adds homepage link to Plugins screen
 * Updates default translation template
-* Tests on WordPress 5.0 (beta)
+* Tests on WordPress 5.0
 
 **2018/08/21**
 
