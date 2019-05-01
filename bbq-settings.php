@@ -20,6 +20,29 @@ function bbq_options() {
 	return $bbq_options;
 }
 
+function bbq_check_plugin() {
+	
+	if (class_exists('BBQ_Pro')) {
+		
+		if (is_plugin_active('block-bad-queries/block-bad-queries.php')) {
+			
+			$msg  = '<strong>'. esc_html__('Warning:', 'block-bad-queries') .'</strong> ';
+			$msg .= esc_html__('Free and Pro versions of BBQ cannot be activated at the same time. ', 'block-bad-queries');
+			$msg .= esc_html__('Please return to the ', 'block-bad-queries');
+			$msg .= '<a href="'. admin_url('plugins.php') .'">'. esc_html__('WordPress Admin Area', 'block-bad-queries') .'</a> ';
+			$msg .= esc_html__('and try again.', 'block-bad-queries');
+			
+			deactivate_plugins(BBQ_FILE);
+			
+			wp_die($msg);
+			
+		}
+		
+	}
+	
+}
+add_action('admin_init', 'bbq_check_plugin');
+
 function bbq_register_settings() {
 	
 	// register_setting( $option_group, $option_name, $sanitize_callback );

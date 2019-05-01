@@ -10,10 +10,10 @@ Author URI: https://plugin-planet.com/
 Contributors: specialk, aldolat, WpBlogHost, jameswilkes, juliobox, lernerconsult
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
-Tested up to: 5.1
-Stable tag: 20190311
-Version: 20190311
-Requires PHP: 5.2
+Tested up to: 5.2
+Stable tag: 20190501
+Version: 20190501
+Requires PHP: 5.6.20
 Text Domain: block-bad-queries
 Domain Path: /languages
 License: GPLv2 or later
@@ -198,6 +198,13 @@ Links, tweets and likes also appreciated. Thank you! :)
 
 If you like BBQ, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/block-bad-queries/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+
+**2019/05/01**
+
+* Bumps [minimum PHP version](https://codex.wordpress.org/Template:Server_requirements) to 5.6.20
+* Adds activation check if BBQ Pro is active
+* Updates default translation template
+* Tests on WordPress 5.2
 
 **2019/03/11**
 
