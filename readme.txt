@@ -11,8 +11,8 @@ Contributors: specialk, aldolat, WpBlogHost, jameswilkes, juliobox, lernerconsul
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
 Tested up to: 5.4
-Stable tag: 20200319
-Version: 20200319
+Stable tag: 20200706
+Version: 20200706
 Requires PHP: 5.6.20
 Text Domain: block-bad-queries
 Domain Path: /languages
@@ -203,6 +203,11 @@ Links, tweets and likes also appreciated. Thank you! :)
 
 If you like BBQ, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/block-bad-queries/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+
+**2020/07/06**
+
+* Adds `guangxiymcd` to Request URI and Query String patterns
+* Tests on WordPress 5.4 + 5.5 (alpha)
 
 **2020/03/19**
 
