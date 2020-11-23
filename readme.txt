@@ -10,8 +10,8 @@ Contributors: specialk, aldolat, WpBlogHost, jameswilkes, juliobox, lernerconsul
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
 Tested up to: 5.6
-Stable tag: 20201116
-Version: 20201116
+Stable tag: 20201123
+Version: 20201123
 Requires PHP: 5.6.20
 Text Domain: block-bad-queries
 Domain Path: /languages
@@ -69,6 +69,7 @@ BBQ provides all the best firewall features:
 * Extremely low rate of false positives
 * Compatible with other security plugins
 * Regularly updated and "future proof"
+* Lightweight, fast and flexible
 
 > For advanced protection and features, check out [BBQ Pro &raquo;](https://plugin-planet.com/bbq-pro/)
 
@@ -96,8 +97,9 @@ Once active, BBQ automatically protects your site against threats. Quietly, behi
 
 * To allow patterns otherwise blocked by BBQ, check out the [BBQ Whitelist plugin](https://perishablepress.com/bbq-whitelist-blacklist/#bbq-whitelist)
 * To block patterns otherwise allowed by BBQ, check out the [BBQ Blacklist plugin](https://perishablepress.com/bbq-whitelist-blacklist/#bbq-blacklist)
+* To customize long-request blocking, pattern-match logging, and response headers, check out the [BBQ Customize plugin](https://perishablepress.com/customize-bbq-firewall/)
 
-Note that the [Pro version of BBQ](https://plugin-planet.com/bbq-pro/) makes it possible to customize patterns (add, edit, remove) directly via the plugin settings, with a click. 
+Note that the [Pro version of BBQ](https://plugin-planet.com/bbq-pro/) makes it possible to customize patterns and everything else directly via the plugin settings, with a click. 
 
 
 **Uninstalling**
@@ -211,31 +213,7 @@ If you are using some PHP checker that's reporting an error or bad string in BBQ
 
 **How to enable logging?**
 
-BBQ can be configured to log the matching pattern for any blocked request. By default, BBQ will add a log entry in the site's default error log. To enable logging, open the file, `block-bad-queries.php`, and locate the following line:
-
-	// if (isset($matches[0])) error_log('BBQ: '. $matches[0]);
-
-Change that line to this:
-
-	if (isset($matches[0])) error_log('BBQ: '. $matches[0]);
-
-By removing the `//`, the line will be active and logging enabled. Try a test, visit your homepage and request the following URL:
-
-	https://example.com/eval(
-
-Replace `example.com` with your site's actual domain. The request should be blocked by BBQ. So now you can visit your site's error log. The blocked pattern, in this case `eval(`, will be recorded in the error log like so:
-
-	BBQ: eval(
-
-When you have finished testing/logging, make sure to disable logging by replacing this line:
-
-	if (isset($matches[0])) error_log('BBQ: '. $matches[0]);
-
-With this:
-
-	// if (isset($matches[0])) error_log('BBQ: '. $matches[0]);
-
-That is the default, which is logging = disabled.
+BBQ can be configured to log the matching pattern for any blocked request. By default, BBQ will add a log entry in the site's default error log. To enable logging, use the free [customize plugin](https://perishablepress.com/customize-bbq-firewall/).
 
 
 **Got a question?**
@@ -269,6 +247,14 @@ Links, tweets and likes also appreciated. Thank you! :)
 
 If you like BBQ, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/block-bad-queries/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+
+**2020/11/23**
+
+* Removes `python` from the User Agent rules
+* Adds filter for URI long-request blocking
+* Adds filter for enabling logging of blocked requests
+* Releases [customize plugin](https://perishablepress.com/customize-bbq-firewall/) to change default functionality
+* Further tests on WordPress 5.6
 
 **2020/11/16**
 
