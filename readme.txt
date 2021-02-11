@@ -9,9 +9,9 @@ Author URI: https://plugin-planet.com/
 Contributors: specialk, aldolat, WpBlogHost, jameswilkes, juliobox, lernerconsult
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.1
-Tested up to: 5.6
-Stable tag: 20201209
-Version: 20201209
+Tested up to: 5.7
+Stable tag: 20210211
+Version: 20210211
 Requires PHP: 5.6.20
 Text Domain: block-bad-queries
 Domain Path: /languages
@@ -247,6 +247,12 @@ Links, tweets and likes also appreciated. Thank you! :)
 
 If you like BBQ, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/block-bad-queries/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+
+**2021/02/11**
+
+* Removes `zune` pattern from user agents
+* Removes `ninja` pattern from  user agents
+* Tests on WordPress 5.7
 
 **2020/12/09**
 
