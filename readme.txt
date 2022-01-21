@@ -8,10 +8,10 @@ Author: Jeff Starr
 Author URI: https://plugin-planet.com/
 Contributors: specialk, aldolat, WpBlogHost, jameswilkes, juliobox, lernerconsult
 Donate link: https://monzillamedia.com/donate.html
-Requires at least: 4.1
-Tested up to: 5.8
-Stable tag: 20210719
-Version: 20210719
+Requires at least: 4.6
+Tested up to: 5.9
+Stable tag: 20220118
+Version:    20220118
 Requires PHP: 5.6.20
 Text Domain: block-bad-queries
 Domain Path: /languages
@@ -45,7 +45,8 @@ BBQ protects your site against many threats:
 * XSS, XXE, and related attacks
 * Protects against bad bots
 * Protects against bad referrers
-* Plus many other bad requests
+* Protects against bad POST content
+* Protects against many other bad requests
 
 > Works great with [Blackhole for Bad Bots](https://wordpress.org/plugins/blackhole-bad-bots/)
 
@@ -69,6 +70,7 @@ BBQ provides all the best firewall features:
 * Extremely low rate of false positives
 * Compatible with other security plugins
 * Regularly updated and "future proof"
+* Firewall &lt; 10 kilobytes in size
 * Lightweight, fast and flexible
 
 > For advanced protection and features, check out [BBQ Pro &raquo;](https://plugin-planet.com/bbq-pro/)
@@ -186,7 +188,7 @@ Yes, BBQ scans any arrays that are included in the URI request. If any matching 
 
 **My PHP scanner/checker plugin says there is an error?**
 
-For example, if your PHP/plugin scanner reports something like, "found `0x3c62723e` which is bad." Normally you would not want to find such bad strings of code, but there is an exception for security plugins. Think about it: in order to block some nasty string, BBQ must _know_ about it. So each bad string that is blocked by BBQ is included in the plugin "blacklist". That means, when some PHP scanner looks at BBQ and finds some known bad strings, it just means that the scanner has discovered BBQ's list of blocked terms. In other words, BBQ contains static strings of non-functional text, in order to match and block malicious requests to your site. I hope this makes sense, feel free to [contact me](https://perishablepress.com/contact/) if I may provide any further infos.
+For example, if your PHP/plugin scanner reports something like, "found `0x3c62723e` which is bad." Normally you would not want to find such bad strings of code, but there is an exception for security plugins. Think about it: in order to block some nasty string, BBQ must _know_ about it. So each bad string that is blocked by BBQ is included in the plugin "blacklist". That means, when some PHP scanner looks at BBQ and finds some known bad strings, it just means that the scanner has discovered BBQ's list of blocked terms. In other words, BBQ contains static strings of non-functional text, in order to match and block malicious requests to your site. I hope this makes sense, feel free to [contact me](https://plugin-planet.com/support/#contact) if I may provide any further infos.
 
 
 **Do I need WordPress to run BBQ?**
@@ -219,7 +221,7 @@ BBQ can be configured to log the matching pattern for any blocked request. By de
 
 **Got a question?**
 
-Send any questions or feedback via my [contact form](https://perishablepress.com/contact/).
+Send any questions or feedback via my [contact form](https://plugin-planet.com/support/#contact).
 
 
 
@@ -231,6 +233,7 @@ I develop and maintain this free plugin with love for the WordPress community. T
 * [Digging into WordPress](https://digwp.com/)
 * [.htaccess made easy](https://htaccessbook.com/)
 * [WordPress Themes In Depth](https://wp-tao.com/wordpress-themes-book/)
+* [Wizard's SQL Recipes for WordPress](https://books.perishablepress.com/downloads/wizards-collection-sql-recipes-wordpress/)
 
 And/or purchase one of my premium WordPress plugins:
 
@@ -248,6 +251,20 @@ Links, tweets and likes also appreciated. Thank you! :)
 
 If you like BBQ, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/block-bad-queries/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+
+**2022/01/18**
+
+* Refactors for improved performance
+* Improves checking of POST requests
+* Adds filter hook `post_items`
+* Adds filter hook `bbq_post_scanning`
+* Adds `/.env` to Request URI patterns
+* Adds `c99.php` to Request URI patterns
+* Updates [blacklist](https://perishablepress.com/bbq-whitelist-blacklist/) and [customize](https://perishablepress.com/customize-bbq-firewall/) addons
+* Improves loading of translations
+* Updates some links to external resources
+* Changes minimum required WP version to 4.6
+* Tests on WordPress 5.9
 
 **2021/07/19**
 
