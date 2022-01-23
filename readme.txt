@@ -10,8 +10,8 @@ Contributors: specialk, aldolat, WpBlogHost, jameswilkes, juliobox, lernerconsul
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.6
 Tested up to: 5.9
-Stable tag: 20220118
-Version:    20220118
+Stable tag: 20220122
+Version:    20220122
 Requires PHP: 5.6.20
 Text Domain: block-bad-queries
 Domain Path: /languages
@@ -251,6 +251,11 @@ Links, tweets and likes also appreciated. Thank you! :)
 
 If you like BBQ, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/block-bad-queries/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+
+**2022/01/22**
+
+* Disables POST data scanning by default
+* Tests on WordPress 5.9
 
 **2022/01/18**
 

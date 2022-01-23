@@ -10,8 +10,8 @@
 	Donate link: https://monzillamedia.com/donate.html
 	Requires at least: 4.6
 	Tested up to: 5.9
-	Stable tag: 20220118
-	Version:    20220118
+	Stable tag: 20220122
+	Version:    20220122
 	Requires PHP: 5.6.20
 	Text Domain: block-bad-queries
 	Domain Path: /languages
@@ -37,7 +37,7 @@
 
 if (!defined('ABSPATH')) die();
 
-if (!defined('BBQ_VERSION')) define('BBQ_VERSION', '20220118');
+if (!defined('BBQ_VERSION')) define('BBQ_VERSION', '20220122');
 if (!defined('BBQ_FILE'))    define('BBQ_FILE', plugin_basename(__FILE__));
 if (!defined('BBQ_DIR'))     define('BBQ_DIR',  plugin_dir_path(__FILE__));
 if (!defined('BBQ_URL'))     define('BBQ_URL',  plugins_url('/block-bad-queries/'));
@@ -63,7 +63,7 @@ function bbq_core() {
 	
 	$long_requests = apply_filters('bbq_long_requests', true);
 	$match_logging = apply_filters('bbq_match_logging', false);
-	$post_scanning = apply_filters('bbq_post_scanning', true);
+	$post_scanning = apply_filters('bbq_post_scanning', false);
 	
 	if (isset($_SERVER['REQUEST_URI'])     && !empty($_SERVER['REQUEST_URI']))     $request_uri_string  = $_SERVER['REQUEST_URI'];
 	if (isset($_SERVER['QUERY_STRING'])    && !empty($_SERVER['QUERY_STRING']))    $query_string_string = $_SERVER['QUERY_STRING'];
