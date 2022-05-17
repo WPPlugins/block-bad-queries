@@ -9,9 +9,9 @@ Author URI: https://plugin-planet.com/
 Contributors: specialk, aldolat, WpBlogHost, jameswilkes, juliobox, lernerconsult
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.6
-Tested up to: 5.9
-Stable tag: 20220122
-Version:    20220122
+Tested up to: 6.0
+Stable tag: 20220517
+Version:    20220517
 Requires PHP: 5.6.20
 Text Domain: block-bad-queries
 Domain Path: /languages
@@ -251,6 +251,11 @@ Links, tweets and likes also appreciated. Thank you! :)
 
 If you like BBQ, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/block-bad-queries/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+
+**2022/05/17**
+
+* Removes `.inc` from firewall patterns
+* Tests on WordPress 6.0
 
 **2022/01/22**
 
