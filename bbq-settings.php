@@ -45,13 +45,11 @@ add_action('admin_init', 'bbq_check_plugin');
 
 function bbq_admin_footer_text($text) {
 	
-	if (!function_exists('get_current_screen')) require_once ABSPATH .'/wp-admin/includes/screen.php';
-	
-	$screen = get_current_screen();
+	$screen_id = bbq_get_current_screen_id();
 	
 	$ids = array('settings_page_bbq_settings');
 	
-	if (isset($screen->id) && apply_filters('bbq_admin_footer_text', in_array($screen->id, $ids))) {
+	if ($screen_id && apply_filters('bbq_admin_footer_text', in_array($screen_id, $ids))) {
 		
 		$text = __('Like BBQ? Give it a', 'block-bad-queries');
 		
@@ -65,7 +63,39 @@ function bbq_admin_footer_text($text) {
 	
 }
 add_filter('admin_footer_text', 'bbq_admin_footer_text', 10, 1);
+
+function bbq_get_current_screen_id() {
+	
+	if (!function_exists('get_current_screen')) require_once ABSPATH .'/wp-admin/includes/screen.php';
+	
+	$screen = get_current_screen();
+	
+	if ($screen && property_exists($screen, 'id')) return $screen->id;
+	
+	return false;
+	
+}
+
+//
+
+function bbq_callback_count() {
+	
+	echo number_format(get_option('bbq-block-count', 0)) .' '. esc_html__('blocked requests', 'block-bad-queries');
+	
+}
+
+function bbq_maybe_display_count() {
+	
+	if (is_plugin_active(apply_filters('bbq_count_plugin_path', 'bbq-block-count.php'))) {
 		
+		add_settings_field('block-count', esc_html__('Block Count', 'block-bad-queries'), 'bbq_callback_count', 'bbq_options_free', 'general', array('id' => 'block-count', 'label' => ''));
+		
+	}
+	
+}
+
+//
+
 function bbq_register_settings() {
 	
 	// register_setting( $option_group, $option_name, $sanitize_callback );
@@ -75,7 +105,17 @@ function bbq_register_settings() {
 	add_settings_section('general', esc_html__('Plugin Information', 'block-bad-queries'), 'bbq_settings_section_general', 'bbq_options_free');
 	
 	// add_settings_field( $id, $title, $callback, $page, $section, $args );
-	add_settings_field('version', esc_html__('BBQ Version', 'block-bad-queries'), 'bbq_callback_version', 'bbq_options_free', 'general', array('id' => 'version', 'label' => ''));
+	add_settings_field('version',       esc_html__('BBQ Version',    'block-bad-queries'), 'bbq_callback_version', 'bbq_options_free', 'general', array('id' => 'version', 'label' => ''));
+	
+	add_settings_field('test-firewall', esc_html__('Test Firewall',  'block-bad-queries'), 'bbq_callback_test',    'bbq_options_free', 'general', array('id' => 'test-firewall', 'label' => ''));
+	
+	bbq_maybe_display_count();
+	
+	add_settings_field('rate-plugin',  esc_html__('Rate Plugin',  'block-bad-queries'), 'bbq_callback_rate',    'bbq_options_free', 'general', array('id' => 'rate-plugin',  'label' => ''));
+	
+	add_settings_field('show-support', esc_html__('Show Support', 'block-bad-queries'), 'bbq_callback_support', 'bbq_options_free', 'general', array('id' => 'show-support', 'label' => ''));
+	
+	//
 	
 	add_settings_section('upgrade', esc_html__('Upgrade to BBQ Pro', 'block-bad-queries'), 'bbq_settings_section_upgrade', 'bbq_options_free');
 	
@@ -101,17 +141,30 @@ function bbq_settings_section_general() {
 function bbq_settings_section_upgrade() {
 	
 	$url  = esc_url('https://plugin-planet.com/bbq-pro/');
-	$text = esc_html__('Upgrade your site security with advanced protection and complete control. ', 'block-bad-queries');
+	$text = esc_html__('Upgrade your site security with advanced protection and complete control.', 'block-bad-queries');
 	$alt  = esc_attr__('BBQ Pro: Advanced WordPress Firewall', 'block-bad-queries');
 	$src  = esc_url(BBQ_URL .'assets/bbq-pro-960x250.jpg');
 	
-	$upgrade  = '<p>';
-	$upgrade .= $text;
-	$upgrade .= '<a target="_blank" rel="noopener noreferrer" href="'. $url .'">'. esc_html__('Get BBQ Pro &raquo;', 'block-bad-queries') .'</a>';
-	$upgrade .= '</p>';
+	$src_1 = esc_url(BBQ_URL .'assets/bbq-pro-settings.png');
+	$src_2 = esc_url(BBQ_URL .'assets/bbq-pro-statistics.png');
+	$src_3 = esc_url(BBQ_URL .'assets/bbq-pro-tools.png');
+	
+	$title = esc_html__('Click to view full size screenshot (opens new tab)', 'block-bad-queries');
+	
+	$alt_1 = esc_html__('Screenshot showing BBQ Pro settings',   'block-bad-queries');
+	$alt_2 = esc_html__('Screenshot showing BBQ Pro statistics', 'block-bad-queries');
+	$alt_3 = esc_html__('Screenshot showing BBQ Pro tools',      'block-bad-queries');
+	
+	$upgrade  = '<p>'. $text .' <a target="_blank" rel="noopener noreferrer" href="'. $url .'">'. esc_html__('Get BBQ Pro&nbsp;&raquo;', 'block-bad-queries') .'</a></p>';
 	
 	$upgrade .= '<p class="bbq-pro">';
-	$upgrade .= '<a target="_blank" rel="noopener noreferrer" href="'. $url .'" title="'. $text .'"><img src="'. $src .'" width="480" height="125" alt="'. $alt .'"></a>';
+	$upgrade .= '<a target="_blank" rel="noopener noreferrer" href="'. $url .'" title="'. $text .'"><img src="'. $src .'" width="480" alt="'. $alt .'"></a>';
+	$upgrade .= '</p>';
+	
+	$upgrade .= '<p class="bbq-pro bbq-pro-screenshots">';
+	$upgrade .= '<a target="_blank" rel="noopener noreferrer" href="'. $src_1 .'" title="'. $title .'"><img src="'. $src_1 .'" width="130" height="130" alt="'. $alt_1 .'" title="'. $alt_1 .'"></a>';
+	$upgrade .= '<a target="_blank" rel="noopener noreferrer" href="'. $src_2 .'" title="'. $title .'"><img src="'. $src_2 .'" width="130" height="130" alt="'. $alt_2 .'" title="'. $alt_2 .'"></a>';
+	$upgrade .= '<a target="_blank" rel="noopener noreferrer" href="'. $src_3 .'" title="'. $title .'"><img src="'. $src_3 .'" width="130" height="130" alt="'. $alt_3 .'" title="'. $alt_3 .'"></a>';
 	$upgrade .= '</p>';
 	
 	echo $upgrade;
@@ -127,6 +180,36 @@ function bbq_callback_version($args) {
 	$version = isset($bbq_options[$id]) ? esc_html($bbq_options[$id]) : BBQ_VERSION;
 	
 	echo $version;
+	
+}
+
+function bbq_callback_test($args) {
+	
+	$href  = add_query_arg('bbq-test', 'eval(', get_home_url());
+	$title = esc_attr__('Click to test if BBQ is working (opens new tab)', 'block-bad-queries');
+	$text  = esc_html__('Test BBQ Firewall &raquo;', 'block-bad-queries');
+	
+	echo '<a target="_blank" rel="noopener noreferrer" class="bbq-test-firewall" href="'. $href .'" title="'. $title .'">'. $text .'</a>';
+	
+}
+
+function bbq_callback_rate($args) {
+	
+	$href  = 'https://wordpress.org/support/plugin/block-bad-queries/reviews/?rate=5#new-post';
+	$title = esc_attr__('Let others know about BBQ Firewall! A huge THANK YOU for your support!', 'block-bad-queries');
+	$text  = esc_html__('Show support with a 5-star rating&nbsp;&raquo;', 'block-bad-queries');
+	
+	echo '<a target="_blank" rel="noopener noreferrer" class="bbq-rate-plugin" href="'. $href .'" title="'. $title .'">'. $text .'</a>';
+	
+}
+
+function bbq_callback_support($args) {
+	
+	$href  = 'https://monzillamedia.com/donate.html';
+	$title = esc_attr__('Donate via PayPal, credit card, or cryptocurrency', 'block-bad-queries');
+	$text  = esc_html__('Show support with a small donation&nbsp;&raquo;', 'block-bad-queries');
+	
+	echo '<a target="_blank" rel="noopener noreferrer" class="bbq-show-support" href="'. $href .'" title="'. $title .'">'. $text .'</a>';
 	
 }
 
@@ -212,14 +295,36 @@ function bbq_display_settings() { ?>
 
 function bbq_enqueue_resources_admin() {
 	
-	$screen = get_current_screen();
+	$screen_id = bbq_get_current_screen_id();
 	
-	if ($screen->id === 'settings_page_bbq_settings') {
+	if ($screen_id === 'settings_page_bbq_settings') {
 		
 		// wp_enqueue_style ( $handle, $src, $deps, $ver, $media )
-		wp_enqueue_style('bbq_admin', BBQ_URL .'assets/admin-styles.css');
+		wp_enqueue_style('bbq_admin', BBQ_URL .'assets/admin-styles.css', array('dashicons', 'wp-jquery-ui-dialog'), BBQ_VERSION);
+		
+		// wp_enqueue_script( $handle, $src, $deps, $ver, $in_footer )
+		wp_enqueue_script('bbq_admin', BBQ_URL .'assets/admin-scripts.js', array('jquery', 'jquery-ui-core', 'jquery-ui-dialog', 'jquery-ui-sortable'), BBQ_VERSION);
 		
 	}
 	
 }
 add_action('admin_enqueue_scripts', 'bbq_enqueue_resources_admin');
+
+function bbq_print_js_vars_admin() { 
+	
+	$screen_id = bbq_get_current_screen_id();
+	
+	if ($screen_id === 'settings_page_bbq_settings') : ?>
+		
+		<script type="text/javascript">
+			var 
+			alert_test_firewall_title   = '<?php _e('Confirm Test', 'block-bad-queries'); ?>',
+			alert_test_firewall_message = '<?php _e('This test opens a new tab. If the response is 403 Forbidden (HTTP Error 403), the firewall is working.', 'block-bad-queries'); ?>',
+			alert_test_firewall_true    = '<?php _e('Okay run the test.', 'block-bad-queries'); ?>',
+			alert_test_firewall_false   = '<?php _e('No, abort mission.', 'block-bad-queries'); ?>';
+		</script>
+		
+	<?php endif;
+	
+}
+add_action('admin_print_scripts', 'bbq_print_js_vars_admin');

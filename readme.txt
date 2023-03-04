@@ -1,4 +1,4 @@
-=== BBQ Firewall ===
+=== BBQ Firewall - Fast & Powerful Firewall Security ===
 
 Plugin Name: BBQ Firewall
 Plugin URI: https://perishablepress.com/block-bad-queries/
@@ -9,9 +9,9 @@ Author URI: https://plugin-planet.com/
 Contributors: specialk, aldolat, WpBlogHost, jameswilkes, juliobox, lernerconsult
 Donate link: https://monzillamedia.com/donate.html
 Requires at least: 4.6
-Tested up to: 6.1
-Stable tag: 20221002
-Version:    20221002
+Tested up to: 6.2
+Stable tag: 20230303
+Version:    20230303
 Requires PHP: 5.6.20
 Text Domain: block-bad-queries
 Domain Path: /languages
@@ -120,11 +120,12 @@ Once active, BBQ automatically protects your site against threats. Quietly, behi
 
 **Customizing**
 
-* To allow patterns otherwise blocked by BBQ, check out the [BBQ Whitelist plugin](https://perishablepress.com/bbq-whitelist-blacklist/#bbq-whitelist)
-* To block patterns otherwise allowed by BBQ, check out the [BBQ Blacklist plugin](https://perishablepress.com/bbq-whitelist-blacklist/#bbq-blacklist)
-* To customize long-request blocking, pattern-match logging, and response headers, check out the [BBQ Customize plugin](https://perishablepress.com/customize-bbq-firewall/)
+* To allow patterns otherwise blocked by BBQ, check out the [BBQ whitelist plugin](https://perishablepress.com/bbq-whitelist-blacklist/#bbq-whitelist)
+* To block patterns otherwise allowed by BBQ, check out the [BBQ blacklist plugin](https://perishablepress.com/bbq-whitelist-blacklist/#bbq-blacklist)
+* To customize long-request blocking, pattern-match logging, and response headers, check out [BBQ customize plugin](https://perishablepress.com/customize-bbq-firewall/)
+* To display the total block count on the plugin settings page, check out [BBQ count blocked requests](https://perishablepress.com/bbq-firewall-count-blocked-requests/)
 
-Note that the [Pro version of BBQ](https://plugin-planet.com/bbq-pro/) makes it possible to customize patterns and everything else directly via the plugin settings, with a click. 
+Note that the [Pro version of BBQ](https://plugin-planet.com/bbq-pro/) makes it possible to customize patterns and everything else directly via the plugin settings, with a click. BBQ Pro also displays the current block count for each firewall rule, like [this](https://plugin-planet.com/wp/wp-content/themes/planet/img/plugins/bbq/bbq-statistics.png). 
 
 
 **Uninstalling**
@@ -239,7 +240,11 @@ If you are using some PHP checker that's reporting an error or bad string in BBQ
 
 **How to enable logging?**
 
-BBQ can be configured to log the matching pattern for any blocked request. By default, BBQ will add a log entry in the site's default error log. To enable logging, use the free [customize plugin](https://perishablepress.com/customize-bbq-firewall/).
+You can use a free addon to display the total number of blocked requests on the BBQ settings page. Here is a guide that explains [how to set it up](https://perishablepress.com/bbq-firewall-count-blocked-requests/).
+
+Alternately, BBQ can be configured to log the matching pattern for each blocked request. When match-logging is enabled, BBQ will add a log entry in the site's default error log. To enable match logging, use the free [customize plugin](https://perishablepress.com/customize-bbq-firewall/).
+
+Note that the [Pro version of BBQ](https://plugin-planet.com/bbq-pro/) displays the current block count for each firewall rule, like [this](https://plugin-planet.com/wp/wp-content/themes/planet/img/plugins/bbq/bbq-statistics.png). All automatic, fiddling with code NOT required :)
 
 
 **Got a question?**
@@ -252,6 +257,25 @@ Send any questions or feedback via my [contact form](https://plugin-planet.com/s
 
 If you like BBQ, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/block-bad-queries/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+
+**2023/03/03**
+
+* Adds action hook `bbq_response`
+* Adds filter hook `bbq_count_plugin_path`
+* Adds button to test firewall active
+* Streamlines firewall functionality
+* Tweaks styles on plugin settings page
+* Appends version number to CSS/JS URLs
+* Improves logic when calling `get_current_screen()`
+* Adds rate and support links to plugin settings page
+* Adds `bbq_long_req_length` filter for long-request length
+* Displays blocked count on settings screen (when [enabled](https://perishablepress.com/bbq-firewall-count-blocked-requests/))
+* Updates [whitelist/blacklist addons](https://perishablepress.com/bbq-whitelist-blacklist/)
+* Updates [customize addon](https://perishablepress.com/customize-bbq-firewall/)
+* Adds plugin screenshots on settings page
+* Generates new translation template
+* Tests on WordPress 6.1 + 6.2 (beta)
+* Tests on PHP 8.1 and 8.2
 
 **2022/10/02**
 

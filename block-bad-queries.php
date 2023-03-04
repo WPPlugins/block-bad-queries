@@ -9,9 +9,9 @@
 	Contributors: specialk, aldolat, WpBlogHost, jameswilkes, juliobox, lernerconsult
 	Donate link: https://monzillamedia.com/donate.html
 	Requires at least: 4.6
-	Tested up to: 6.1
-	Stable tag: 20221002
-	Version:    20221002
+	Tested up to: 6.2
+	Stable tag: 20230303
+	Version:    20230303
 	Requires PHP: 5.6.20
 	Text Domain: block-bad-queries
 	Domain Path: /languages
@@ -32,12 +32,12 @@
 	You should have received a copy of the GNU General Public License
 	with this program. If not, visit: https://www.gnu.org/licenses/
 	
-	Copyright 2022 Monzilla Media. All rights reserved.
+	Copyright 2023 Monzilla Media. All rights reserved.
 */
 
 if (!defined('ABSPATH')) die();
 
-if (!defined('BBQ_VERSION')) define('BBQ_VERSION', '20221002');
+if (!defined('BBQ_VERSION')) define('BBQ_VERSION', '20230303');
 if (!defined('BBQ_FILE'))    define('BBQ_FILE', plugin_basename(__FILE__));
 if (!defined('BBQ_DIR'))     define('BBQ_DIR',  plugin_dir_path(__FILE__));
 if (!defined('BBQ_URL'))     define('BBQ_URL',  plugins_url('/block-bad-queries/'));
@@ -61,9 +61,9 @@ function bbq_core() {
 	$user_agent_string   = '';
 	$referrer_string     = '';
 	
-	$long_requests = apply_filters('bbq_long_requests', true);
-	$match_logging = apply_filters('bbq_match_logging', false);
-	$post_scanning = apply_filters('bbq_post_scanning', false);
+	$long_requests   = apply_filters('bbq_long_requests', true);
+	$long_req_length = apply_filters('bbq_long_req_length', 2000);
+	$post_scanning   = apply_filters('bbq_post_scanning', false);
 	
 	if (isset($_SERVER['REQUEST_URI'])     && !empty($_SERVER['REQUEST_URI']))     $request_uri_string  = $_SERVER['REQUEST_URI'];
 	if (isset($_SERVER['QUERY_STRING'])    && !empty($_SERVER['QUERY_STRING']))    $query_string_string = $_SERVER['QUERY_STRING'];
@@ -74,33 +74,33 @@ function bbq_core() {
 	
 	//
 	
-	if ($long_requests && (strlen($request_uri_string) > 2000 || strlen($referrer_string) > 2000)) {
+	if ($long_requests && (strlen($request_uri_string) > $long_req_length || strlen($referrer_string) > $long_req_length)) {
 		
-		bbq_response($match_logging, $matches);
+		bbq_response(array($long_req_length));
 		
 	}
 	
 	if ($request_uri_string && preg_match('/'. implode('|', $request_uri_array) .'/i', $request_uri_string, $matches)) {
 		
-		bbq_response($match_logging, $matches);
+		bbq_response($matches);
 		
 	}
 	
 	if ($query_string_string && preg_match('/'. implode('|', $query_string_array) .'/i', $query_string_string, $matches)) {
 		
-		bbq_response($match_logging, $matches);
+		bbq_response($matches);
 		
 	}
 	
 	if ($user_agent_string && preg_match('/'. implode('|', $user_agent_array) .'/i', $user_agent_string, $matches)) {
 		
-		bbq_response($match_logging, $matches);
+		bbq_response($matches);
 		
 	}
 	
 	if ($referrer_string && preg_match('/'. implode('|', $referrer_array) .'/i', $referrer_string, $matches)) {
 		
-		bbq_response($match_logging, $matches);
+		bbq_response($matches);
 		
 	}
 	
@@ -114,7 +114,7 @@ function bbq_core() {
 			
 			if (preg_match('/'. implode('|', $post_array) .'/i', $value, $matches)) {
 				
-				bbq_response($match_logging, $matches);
+				bbq_response($matches);
 				
 				break;
 				
@@ -127,9 +127,13 @@ function bbq_core() {
 }
 add_action('plugins_loaded', 'bbq_core');
 
-function bbq_response($match_logging, $matches) {
+function bbq_response($matches) {
 	
-	if ($match_logging && isset($matches[0])) error_log('BBQ: '. $matches[0]);
+	do_action('bbq_response', $matches);
+	
+	$matches = isset($matches[0]) ? $matches[0] : null;
+	
+	if ($matches && apply_filters('bbq_match_logging', false)) error_log('BBQ: '. $matches);
 	
 	$header_1 = apply_filters('bbq_header_1', 'HTTP/1.1 403 Forbidden');
 	$header_2 = apply_filters('bbq_header_2', 'Status: 403 Forbidden');
