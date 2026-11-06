@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) exit;
 
 function bbq_languages() {
 	
-	load_plugin_textdomain('block-bad-queries', false, dirname(plugin_basename(__FILE__)) .'/languages/');
+	load_plugin_textdomain('block-bad-queries', false, dirname(BBQ_BASE_FILE) .'/languages/');
 	
 }
 add_action('init', 'bbq_languages');
@@ -32,7 +32,7 @@ function bbq_check_plugin() {
 			$msg .= '<a href="'. admin_url('plugins.php') .'">'. esc_html__('WordPress Admin Area', 'block-bad-queries') .'</a> ';
 			$msg .= esc_html__('and try again.', 'block-bad-queries');
 			
-			deactivate_plugins(BBQ_FILE);
+			deactivate_plugins(BBQ_BASE_FILE);
 			
 			wp_die($msg);
 			
@@ -41,11 +41,11 @@ function bbq_check_plugin() {
 	}
 	
 }
-add_action('admin_init', 'bbq_check_plugin');
+register_activation_hook(BBQ_DIR .'block-bad-queries.php', 'bbq_check_plugin');
 
 function bbq_admin_footer_text($text) {
 	
-	$screen_id = bbq_get_current_screen_id();
+	$screen_id = bbq_get_screen_id();
 	
 	$ids = array('settings_page_bbq_settings');
 	
@@ -64,7 +64,7 @@ function bbq_admin_footer_text($text) {
 }
 add_filter('admin_footer_text', 'bbq_admin_footer_text', 10, 1);
 
-function bbq_get_current_screen_id() {
+function bbq_get_screen_id() {
 	
 	if (!function_exists('get_current_screen')) require_once ABSPATH .'/wp-admin/includes/screen.php';
 	
@@ -111,11 +111,13 @@ function bbq_register_settings() {
 	
 	bbq_maybe_display_count();
 	
-	add_settings_field('rate-plugin',  esc_html__('Rate Plugin',  'block-bad-queries'), 'bbq_callback_rate',    'bbq_options_free', 'general', array('id' => 'rate-plugin',  'label' => ''));
+	add_settings_field('rate-plugin',  esc_html__('Rate Plugin',  'block-bad-queries'), 'bbq_callback_rate_plugin', 'bbq_options_free', 'general', array('id' => 'rate-plugin',  'label' => ''));
 	
 	add_settings_field('show-support', esc_html__('Show Support', 'block-bad-queries'), 'bbq_callback_support', 'bbq_options_free', 'general', array('id' => 'show-support', 'label' => ''));
 	
 	//
+	
+	add_settings_section('addons', esc_html__('BBQ Addons', 'block-bad-queries'), 'bbq_settings_section_addons', 'bbq_options_free');
 	
 	add_settings_section('upgrade', esc_html__('Upgrade to BBQ Pro', 'block-bad-queries'), 'bbq_settings_section_upgrade', 'bbq_options_free');
 	
@@ -132,9 +134,20 @@ function bbq_validate_options($input) {
 
 function bbq_settings_section_general() {
 	
-	echo '<p>'. esc_html__('Thanks for using the free version of ', 'block-bad-queries');
+	echo '<p>'. esc_html__('Thanks for using the free version of ', 'block-bad-queries') .' ';
 	echo '<a target="_blank" rel="noopener noreferrer" href="https://wordpress.org/plugins/block-bad-queries/">'. esc_html__('BBQ Firewall', 'block-bad-queries') .'</a>.</p>';
 	echo '<p>'. esc_html__('The free version is completely plug-&amp;-play, protecting your site automatically with no settings required.', 'block-bad-queries') .'</p>';
+	
+}
+
+function bbq_settings_section_addons() {
+	
+	echo '<p>'. esc_html__('Want to customize BBQ Firewall? Here are some free open-source addons:', 'block-bad-queries') .'</p>';
+	echo '<ul class="bbq-addons">';
+	echo '<li><a target="_blank" rel="noopener noreferrer" href="https://perishablepress.com/customize-bbq-firewall/">'. esc_html__('BBQ Firewall – Customize Features', 'block-bad-queries') .'</a></li>';
+	echo '<li><a target="_blank" rel="noopener noreferrer" href="https://perishablepress.com/bbq-whitelist-blacklist/">'. esc_html__('BBQ Firewall – Customize Rules', 'block-bad-queries') .'</a></li>';
+	echo '<li><a target="_blank" rel="noopener noreferrer" href="https://perishablepress.com/bbq-firewall-count-blocked-requests/">'. esc_html__('BBQ Firewall – Count Blocked Requests', 'block-bad-queries') .'</a></li>';
+	echo '</ul>';
 	
 }
 
@@ -149,11 +162,11 @@ function bbq_settings_section_upgrade() {
 	$src_2 = esc_url(BBQ_URL .'assets/bbq-pro-statistics.png');
 	$src_3 = esc_url(BBQ_URL .'assets/bbq-pro-tools.png');
 	
-	$title = esc_html__('Click to view full size screenshot (opens new tab)', 'block-bad-queries');
+	$title = esc_attr__('Click to view full size screenshot (opens new tab)', 'block-bad-queries');
 	
-	$alt_1 = esc_html__('Screenshot showing BBQ Pro settings',   'block-bad-queries');
-	$alt_2 = esc_html__('Screenshot showing BBQ Pro statistics', 'block-bad-queries');
-	$alt_3 = esc_html__('Screenshot showing BBQ Pro tools',      'block-bad-queries');
+	$alt_1 = esc_attr__('Screenshot showing BBQ Pro settings',   'block-bad-queries');
+	$alt_2 = esc_attr__('Screenshot showing BBQ Pro statistics', 'block-bad-queries');
+	$alt_3 = esc_attr__('Screenshot showing BBQ Pro tools',      'block-bad-queries');
 	
 	$upgrade  = '<p>'. $text .' <a target="_blank" rel="noopener noreferrer" href="'. $url .'">'. esc_html__('Get BBQ Pro&nbsp;&raquo;', 'block-bad-queries') .'</a></p>';
 	
@@ -179,43 +192,43 @@ function bbq_callback_version($args) {
 	$label = isset($args['label']) ? $args['label'] : '';
 	$version = isset($bbq_options[$id]) ? esc_html($bbq_options[$id]) : BBQ_VERSION;
 	
-	echo $version;
+	echo '<span class="bbq-version">'. esc_html($version) .'</span>';
 	
 }
 
 function bbq_callback_test($args) {
 	
 	$href  = add_query_arg('bbq-test', 'eval(', get_home_url());
-	$title = esc_attr__('Click to test if BBQ is working (opens new tab)', 'block-bad-queries');
-	$text  = esc_html__('Test BBQ Firewall &raquo;', 'block-bad-queries');
+	$title = __('Click to test if BBQ is working (opens new tab)', 'block-bad-queries');
+	$text  = __('Test BBQ Firewall &raquo;', 'block-bad-queries');
 	
-	echo '<a target="_blank" rel="noopener noreferrer" class="bbq-test-firewall" href="'. $href .'" title="'. $title .'">'. $text .'</a>';
+	echo '<a target="_blank" rel="noopener noreferrer" class="bbq-test-firewall" href="'. esc_url($href) .'" title="'. esc_attr($title) .'">'. esc_html($text) .'</a>';
 	
 }
 
-function bbq_callback_rate($args) {
+function bbq_callback_rate_plugin($args) {
 	
 	$href  = 'https://wordpress.org/support/plugin/block-bad-queries/reviews/?rate=5#new-post';
-	$title = esc_attr__('Let others know about BBQ Firewall! A huge THANK YOU for your support!', 'block-bad-queries');
-	$text  = esc_html__('Show support with a 5-star rating&nbsp;&raquo;', 'block-bad-queries');
+	$title = __('Let others know about BBQ Firewall! A huge THANK YOU for your support!', 'block-bad-queries');
+	$text  = __('Show support with a 5-star rating&nbsp;&raquo;', 'block-bad-queries');
 	
-	echo '<a target="_blank" rel="noopener noreferrer" class="bbq-rate-plugin" href="'. $href .'" title="'. $title .'">'. $text .'</a>';
+	echo '<a target="_blank" rel="noopener noreferrer" class="bbq-rate-plugin" href="'. esc_url($href) .'" title="'. esc_attr($title) .'">'. esc_html($text) .'</a>';
 	
 }
 
 function bbq_callback_support($args) {
 	
 	$href  = 'https://monzillamedia.com/donate.html';
-	$title = esc_attr__('Donate via PayPal, credit card, or cryptocurrency', 'block-bad-queries');
-	$text  = esc_html__('Show support with a small donation&nbsp;&raquo;', 'block-bad-queries');
+	$title = __('Donate via PayPal, credit card, or cryptocurrency', 'block-bad-queries');
+	$text  = __('Show support with a small donation&nbsp;&raquo;', 'block-bad-queries');
 	
-	echo '<a target="_blank" rel="noopener noreferrer" class="bbq-show-support" href="'. $href .'" title="'. $title .'">'. $text .'</a>';
+	echo '<a target="_blank" rel="noopener noreferrer" class="bbq-show-support" href="'. esc_url($href) .'" title="'. esc_attr($title) .'">'. esc_html($text) .'</a>';
 	
 }
 
 function bbq_action_links($links, $file) {
 	
-	if ($file == BBQ_FILE && current_user_can('manage_options')) {
+	if ($file == BBQ_BASE_FILE && current_user_can('manage_options')) {
 		
 		$settings_url   = admin_url('options-general.php?page=bbq_settings');
 		$settings_title = esc_attr__('Visit the BBQ plugin page', 'block-bad-queries');
@@ -227,12 +240,12 @@ function bbq_action_links($links, $file) {
 		
 	}
 	
-	if ($file == BBQ_FILE) {
+	if ($file == BBQ_BASE_FILE) {
 		
 		$pro_url   = esc_url('https://plugin-planet.com/bbq-pro/');
 		$pro_title = esc_attr__('Get BBQ Pro for advanced protection', 'block-bad-queries');
 		$pro_text  = esc_html__('Go&nbsp;Pro', 'block-bad-queries');
-		$pro_style = esc_attr('font-weight:bold;');
+		$pro_style  = 'padding:2px 4px;font-weight:bold;border:1px solid #00CCCC;border-radius:2px;background-color:#fff;';
 		
 		$pro_link  = '<a target="_blank" rel="noopener noreferrer" href="'. $pro_url .'" title="'. $pro_title .'" style="'. $pro_style .'">'. $pro_text .'</a>';
 		
@@ -247,7 +260,7 @@ add_filter('plugin_action_links', 'bbq_action_links', 10, 2);
 
 function bbq_meta_links($links, $file) {
 	
-	if ($file == BBQ_FILE) {
+	if ($file == BBQ_BASE_FILE) {
 		
 		$home_href  = 'https://perishablepress.com/block-bad-queries/';
 		$home_title = esc_attr__('Plugin Homepage', 'block-bad-queries');
@@ -295,7 +308,7 @@ function bbq_display_settings() { ?>
 
 function bbq_enqueue_resources_admin() {
 	
-	$screen_id = bbq_get_current_screen_id();
+	$screen_id = bbq_get_screen_id();
 	
 	if ($screen_id === 'settings_page_bbq_settings') {
 		
@@ -310,21 +323,125 @@ function bbq_enqueue_resources_admin() {
 }
 add_action('admin_enqueue_scripts', 'bbq_enqueue_resources_admin');
 
-function bbq_print_js_vars_admin() { 
+function bbq_print_js_admin() { 
 	
-	$screen_id = bbq_get_current_screen_id();
+	$screen_id = bbq_get_screen_id();
 	
 	if ($screen_id === 'settings_page_bbq_settings') : ?>
 		
 		<script type="text/javascript">
 			var 
-			alert_test_firewall_title   = '<?php _e('Confirm Test', 'block-bad-queries'); ?>',
-			alert_test_firewall_message = '<?php _e('This test opens a new tab. If the response is 403 Forbidden (HTTP Error 403), the firewall is working.', 'block-bad-queries'); ?>',
-			alert_test_firewall_true    = '<?php _e('Okay run the test.', 'block-bad-queries'); ?>',
-			alert_test_firewall_false   = '<?php _e('No, abort mission.', 'block-bad-queries'); ?>';
+			alert_test_firewall_title   = '<?php esc_html_e('Confirm Test', 'block-bad-queries'); ?>',
+			alert_test_firewall_message = '<?php esc_html_e('This test opens a new tab. If the response is 403 Forbidden (HTTP Error 403), the firewall is working.', 'block-bad-queries'); ?>',
+			alert_test_firewall_true    = '<?php esc_html_e('Okay run the test.', 'block-bad-queries'); ?>',
+			alert_test_firewall_false   = '<?php esc_html_e('No, abort mission.', 'block-bad-queries'); ?>';
 		</script>
 		
 	<?php endif;
 	
 }
-add_action('admin_print_scripts', 'bbq_print_js_vars_admin');
+add_action('admin_print_scripts', 'bbq_print_js_admin');
+
+//
+
+function bbq_admin_notice() {
+	
+	if (bbq_get_screen_id() === 'settings_page_bbq_settings') {
+		
+		if (!bbq_check_date_expired() && !bbq_dismiss_notice_check_option()) {
+			
+			?>
+			
+			<div class="notice notice-success notice-lh">
+				<p>
+					<strong><?php esc_html_e('🍁 Fall Sale!', 'block-bad-queries'); ?></strong> 
+					<?php esc_html_e('Take 25% OFF any of our', 'block-bad-queries'); ?> 
+					<a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/"><?php esc_html_e('Pro WordPress plugins', 'block-bad-queries'); ?></a> 
+					<?php esc_html_e('and', 'block-bad-queries'); ?> 
+					<a target="_blank" rel="noopener noreferrer" href="https://books.perishablepress.com/"><?php esc_html_e('books', 'block-bad-queries'); ?></a>. 
+					<?php esc_html_e('Apply code', 'block-bad-queries'); ?> <code>FALL2026</code> <?php esc_html_e('at checkout. Sale ends 12/20/2026.', 'block-bad-queries'); ?> 
+					<?php echo bbq_dismiss_notice_button(); ?>
+				</p>
+			</div>
+			
+			<?php
+			
+		}
+		
+	}
+	
+}
+add_action('admin_notices', 'bbq_admin_notice');
+
+function bbq_dismiss_notice_activation() {
+	
+	delete_option('bbq-firewall-dismiss-notice');
+	
+}
+register_activation_hook(BBQ_FILE, 'bbq_dismiss_notice_activation');
+
+function bbq_dismiss_notice_version_number() {
+	
+	$version_current = BBQ_VERSION;
+	
+	$version_previous = get_option('bbq-firewall-dismiss-notice');
+	
+	$version_previous = ($version_previous) ? $version_previous : $version_current;
+	
+	if (version_compare($version_current, $version_previous, '>')) {
+		
+		delete_option('bbq-firewall-dismiss-notice');
+		
+	}
+	
+}
+add_action('admin_init', 'bbq_dismiss_notice_version_number');
+
+function bbq_dismiss_notice_check_option() {
+	
+	$check = get_option('bbq-firewall-dismiss-notice');
+	
+	return ($check) ? true : false;
+	
+}
+
+function bbq_dismiss_notice_save_option() {
+	
+	if (isset($_GET['dismiss-notice-verify']) && wp_verify_nonce($_GET['dismiss-notice-verify'], 'bbq_dismiss_notice')) {
+		
+		if (!current_user_can('manage_options')) exit;
+		
+		$result = update_option('bbq-firewall-dismiss-notice', BBQ_VERSION, false);
+		
+		$result = $result ? 'true' : 'false';
+		
+		$location = admin_url('options-general.php?page=bbq_settings&dismiss-notice='. $result);
+		
+		wp_safe_redirect($location);
+		
+		exit;
+		
+	}
+	
+}
+add_action('admin_init', 'bbq_dismiss_notice_save_option');
+
+function bbq_dismiss_notice_button() {
+	
+	$nonce = wp_create_nonce('bbq_dismiss_notice');
+	
+	$href  = add_query_arg(array('dismiss-notice-verify' => $nonce), admin_url('options-general.php?page=bbq_settings'));
+	
+	$label = esc_html__('Dismiss', 'block-bad-queries');
+	
+	return '<a class="bbq-dismiss-notice" href="'. esc_url($href) .'">'. esc_html($label) .'</a>';
+	
+}
+
+function bbq_check_date_expired() {
+	
+	$expires = apply_filters('bbq_check_date_expired', '2026-12-20');
+	
+	return (new DateTime() > new DateTime($expires)) ? true : false;
+	
+}

@@ -2,34 +2,34 @@
 
 Plugin Name: BBQ Firewall
 Plugin URI: https://perishablepress.com/block-bad-queries/
-Description: BBQ is a super fast firewall that automatically protects WordPress against a wide range of threats.
-Tags: firewall, secure, security, malware, web application firewall, waf
+Description: BBQ is a blazing fast firewall that protects WordPress against a wide range of threats.
+Tags: firewall, secure, security, web application firewall, bots
 Author: Jeff Starr
 Author URI: https://plugin-planet.com/
 Contributors: specialk, aldolat, WpBlogHost, jameswilkes, juliobox, lernerconsult
 Donate link: https://monzillamedia.com/donate.html
-Requires at least: 4.6
-Tested up to: 6.2
-Stable tag: 20230303
-Version:    20230303
+Requires at least: 4.7
+Tested up to: 7.2
+Stable tag: 20261106
+Version:    20261106
 Requires PHP: 5.6.20
 Text Domain: block-bad-queries
 Domain Path: /languages
 License: GPLv2 or later
 
-The fastest firewall plugin for WordPress.
+The fastest firewall plugin for WordPress. Protect against a wide range of threats with minimal performance impact.
 
 
 
 == Description ==
 
-> Install, activate, and done!
-> Powerful protection from WP's __fastest__ firewall plugin.
+> 🔥 Install, activate, and done!
+> 🔥 Powerful protection from WP's __fastest__ firewall plugin.
 
-[BBQ Firewall](https://perishablepress.com/block-bad-queries/) is a lightweight, super-fast plugin that protects your site against a wide range of threats. BBQ checks all incoming traffic and quietly blocks bad requests containing nasty stuff like `eval(`, `base64_`, and excessively long request-strings. This is a simple yet solid solution for sites that are unable to use a [strong Apache/.htaccess firewall](https://perishablepress.com/7g-firewall/).
+[BBQ Firewall](https://perishablepress.com/block-bad-queries/) is a lightweight, blazing-fast firewall plugin that protects your site against a wide range of threats. BBQ checks all incoming traffic and quietly blocks bad requests containing nasty stuff like `eval(`, `base64_`, and excessively long request-strings. This is a simple yet solid solution for sites that are unable to use a [strong Apache/.htaccess firewall](https://perishablepress.com/8g-firewall/).
 
-> Adds a strong firewall to ANY WordPress site
-> Works with all WordPress plugins and themes
+> 🔥 Adds a strong firewall to ANY WordPress site
+> 🔥 Works with all WordPress plugins and themes
 
 
 **Powerful Protection**
@@ -48,7 +48,7 @@ BBQ protects your site against many threats:
 * Protects against bad POST content
 * Protects against many other bad requests
 
-> Works great with [Blackhole for Bad Bots](https://wordpress.org/plugins/blackhole-bad-bots/)
+> 🔥 Works great with [Blackhole for Bad Bots](https://wordpress.org/plugins/blackhole-bad-bots/) and [Banhammer](https://wordpress.org/plugins/banhammer/)
 
 
 **Awesome Features**
@@ -60,7 +60,7 @@ BBQ provides all the best firewall features:
 * 100% focused on security and performance
 * Blocks a wide range of malicious URL requests
 * Fastest Web Application Firewall (WAF) for WordPress
-* Based on the [6G](https://perishablepress.com/6g/)/[7G Firewall](https://perishablepress.com/7g-firewall/)
+* Based on the [7G](https://perishablepress.com/7g-firewall/)/[8G Firewall](https://perishablepress.com/8g-firewall/)
 * Scans all incoming traffic and blocks bad requests
 * Scans all types of requests: GET, POST, PUT, DELETE, etc.
 * Protects against known bad bots and referrers
@@ -73,15 +73,44 @@ BBQ provides all the best firewall features:
 * Firewall &lt; 10 kilobytes in size
 * Lightweight, fast and flexible
 
-> For advanced protection and features, check out [BBQ Pro &raquo;](https://plugin-planet.com/bbq-pro/)
-> BBQ = Block Bad Queries
+> 🔥 For advanced protection and features, check out [BBQ Pro &raquo;](https://plugin-planet.com/bbq-pro/)
+
+
+**Exclusive Pro Features**
+
+* Customize firewall via plugin settings
+* Easily add or remove firewall patterns
+* Easily add Jeff Starr's [AI Block List](https://perishablepress.com/ultimate-ai-block-list/)
+* Send Email Alerts for blocked requests
+* Quickly enable/disable firewall rules
+* Disable firewall for logged-in users
+* Block excessively long URI requests
+* Protect against XML-RPC exploits
+* Block any individual IP address
+* Block entire ranges of IP addresses
+* Protect against user-ID phishing
+* Redirect all blocked requests
+* Display a custom "blocked" message
+* Set your own response status code
+* Complete inline documentation
+* Statistics for blocked requests
+* Tools to reset options and patterns
+* Import and Export firewall patterns
+* One-click pattern testing
+* Whitelist IP addresses
+
+..plus everything the free version can do and more.
+
+> 🔥 Learn more and [get BBQ Pro &raquo;](https://plugin-planet.com/bbq-pro/)
 
 
 **Privacy**
 
 This plugin does not collect or store any user data. It does not set any cookies, and it does not connect to any third-party locations. Thus, this plugin does not affect user privacy in any way.
 
-BBQ Firewall is developed and maintained by [Jeff Starr](https://twitter.com/perishable), 15-year [WordPress developer](https://plugin-planet.com/) and [book author](https://books.perishablepress.com/).
+BBQ Firewall is developed and maintained by [Jeff Starr](https://x.com/perishable), 15-year [WordPress developer](https://plugin-planet.com/) and [book author](https://books.perishablepress.com/).
+
+> 🔥 BBQ = Block Bad Queries
 
 
 **Support development**
@@ -96,10 +125,12 @@ I develop and maintain this free plugin with love for the WordPress community. T
 
 And/or purchase one of my premium WordPress plugins:
 
-* [BBQ Pro](https://plugin-planet.com/bbq-pro/) - Super fast WordPress firewall
+* [BBQ Pro](https://plugin-planet.com/bbq-pro/) - Blazing fast WordPress firewall
 * [Blackhole Pro](https://plugin-planet.com/blackhole-pro/) - Automatically block bad bots
 * [Banhammer Pro](https://plugin-planet.com/banhammer-pro/) - Monitor traffic and ban the bad guys
 * [GA Google Analytics Pro](https://plugin-planet.com/ga-google-analytics-pro/) - Connect WordPress to Google Analytics
+* [Head Meta Pro](https://plugin-planet.com/head-meta-pro/) - Ultimate Meta Tags for WordPress
+* [REST Pro Tools](https://plugin-planet.com/rest-pro-tools/) - Awesome tools for managing the WP REST API
 * [Simple Ajax Chat Pro](https://plugin-planet.com/simple-ajax-chat-pro/) - Unlimited chat rooms
 * [USP Pro](https://plugin-planet.com/usp-pro/) - Unlimited front-end forms
 
@@ -115,22 +146,24 @@ Links, tweets and likes also appreciated. Thank you! :)
 
 Once active, BBQ automatically protects your site against threats. Quietly, behind the scenes. For more control and stronger protection, [check out BBQ Pro &raquo;](https://plugin-planet.com/bbq-pro/)
 
-[More info on installing WP plugins](https://wordpress.org/support/article/managing-plugins/#installing-plugins)
+[More info on installing WP plugins](https://wordpress.org/documentation/article/manage-plugins/#installing-plugins-1)
 
 
 **Customizing**
 
-* To allow patterns otherwise blocked by BBQ, check out the [BBQ whitelist plugin](https://perishablepress.com/bbq-whitelist-blacklist/#bbq-whitelist)
-* To block patterns otherwise allowed by BBQ, check out the [BBQ blacklist plugin](https://perishablepress.com/bbq-whitelist-blacklist/#bbq-blacklist)
-* To customize long-request blocking, pattern-match logging, and response headers, check out [BBQ customize plugin](https://perishablepress.com/customize-bbq-firewall/)
-* To display the total block count on the plugin settings page, check out [BBQ count blocked requests](https://perishablepress.com/bbq-firewall-count-blocked-requests/)
+BBQ Firewall is designed to be super lightweight and fast. Here are some addons that can be used to customize default functionality.
+
+* [BBQ Whitelist](https://perishablepress.com/bbq-whitelist-blacklist/#bbq-whitelist) - Allow patterns that otherwise would be blocked
+* [BBQ Blacklist](https://perishablepress.com/bbq-whitelist-blacklist/#bbq-blacklist) - Block patterns that otherwise would be allowed
+* [BBQ Display Count](https://perishablepress.com/bbq-firewall-count-blocked-requests/) - Display the total block count on the plugin settings page
+* [BBQ Customize Features](https://perishablepress.com/customize-bbq-firewall/) - Block long requests, log blocked patterns, enable POST protection, and customize response headers (e.g., for redirecting blocked requests)
 
 Note that the [Pro version of BBQ](https://plugin-planet.com/bbq-pro/) makes it possible to customize patterns and everything else directly via the plugin settings, with a click. BBQ Pro also displays the current block count for each firewall rule, like [this](https://plugin-planet.com/wp/wp-content/themes/planet/img/plugins/bbq/bbq-statistics.png). 
 
 
 **Uninstalling**
 
-This plugin cleans up after itself. All plugin settings will be removed from your database when the plugin is uninstalled via the Plugins screen.
+This plugin cleans up after itself. All plugin settings will be removed from the WordPress database when the plugin is deleted via the WP Plugins screen.
 
 
 **Like the plugin?**
@@ -141,9 +174,7 @@ If you like BBQ, please take a moment to [give a 5-star rating](https://wordpres
 
 == Upgrade Notice ==
 
-To upgrade BBQ, remove old version and replace with new version. Or just click "Update" from the Plugins screen and let WordPress do it for you automatically. Nothing else needs done.
-
-Note: uninstalling/deleting the plugin via the WP Plugins screen results in the removal of all settings and email data from the WP database.
+Visit the WordPress Plugins screen, locate the plugin, and click "Update" :)
 
 
 
@@ -162,18 +193,14 @@ The Pro version of BBQ is just as fast and simple to use, but is much more power
 
 **How to test that the plugin is working?**
 
-To test that the plugin is working, you can request any of the blocked patterns. For example, visit your site's homepage and enter the following URL:
-
-	https://example.com/eval(
-
-Replace `example.com` with your site's actual domain. If BBQ is active, the request for that URL will be blocked (with a "403 Forbidden" status). This means the plugin is working properly. You can test other patterns as well. To view all the patterns blocked by BBQ, look at the function `bbq_core()` located in `block-bad-queries.php`.
+Visit the plugin settings page and click the "Test Firewall" link.
 
 
 **Do you offer any other security plugins?**
 
 Yes, three of them:
 
-* [BBQ Firewall](https://wordpress.org/plugins/block-bad-queries/) for super-fast firewall security
+* [BBQ Firewall](https://wordpress.org/plugins/block-bad-queries/) for blazing-fast firewall security
 * [Blackhole for Bad Bots](https://wordpress.org/plugins/blackhole-bad-bots/) to protect your site against bad bots
 * [Banhammer](https://wordpress.org/plugins/banhammer/) to monitor and ban any user or IP address
 
@@ -185,14 +212,14 @@ Pro versions with more features available at [Plugin Planet](https://plugin-plan
 Nope, just install and relax knowing that BBQ is protecting your site from bad URL requests.
 
 
-**I don't see any Settings whatsoever? Where is the settings?**
+**Where are the plugin settings?**
 
-No settings needed for BBQ! Everything is done automatically behind the scenes. Zero configuration required. The free version of BBQ is strictly plug-n-play, set-it-and-forget-it, with no settings to configure whatsoever. Just install, activate, and enjoy better security and robust protection against malicious requests. The Pro version of BBQ is just as fast and simple to use, but is much more powerful and includes robust settings to customize and fine-tune your firewall.
+No settings needed for BBQ! Everything is done automatically behind the scenes. Zero configuration required. The free version of BBQ is strictly plug-n-play, set-it-and-forget-it, with no settings to configure whatsoever. Just install, activate, and enjoy better security and robust protection against malicious requests. The [Pro version](https://plugin-planet.com/bbq-pro/) is just as fast and simple to use, but is much more powerful and includes robust settings to customize and fine-tune your firewall.
 
 
 **Is BBQ free version compatible with Wordfence?**
 
-Does it makes sense to use both? Yes BBQ free and BBQ Pro are both compatible with any plugin written according to the WP API. And yes, there is benefit to using BBQ with any other security plugin, including Wordfence. They protect against different threats, so using both means you are extra secure.
+Does it makes sense to use both? Yes BBQ free and BBQ Pro are both compatible with any plugin written according to WP APIs. And yes, there is benefit to using BBQ with any other security plugin, including Wordfence. They protect against different threats, so using both provides additional protection.
 
 
 **Does BBQ make changes to my .htaccess file?**
@@ -202,7 +229,7 @@ Absolutely not. Unlike other security/firewall plugins, neither BBQ (free versio
 
 **Does BBQ make any changes to my WP database?**
 
-No, the free version of BBQ operates as each page is loaded; it does not make any changes whatsoever to the WP database.
+Only two tiny options are stored in the database; one option for the plugin version, and another option that stores an expiration date for the banner ad on the plugin settings page. Everything else happens at runtime. No other options are stored in the database. Also, both options are removed completely when the plugin is uninstalled via the WP Plugins screen.
 
 
 **Does BBQ block malicious strings included in arrays?**
@@ -212,30 +239,14 @@ Yes, BBQ scans any arrays that are included in the URI request. If any matching 
 
 **My PHP scanner/checker plugin says there is an error?**
 
-For example, if your PHP/plugin scanner reports something like, "found `0x3c62723e` which is bad." Normally you would not want to find such bad strings of code, but there is an exception for security plugins. Think about it: in order to block some nasty string, BBQ must _know_ about it. So each bad string that is blocked by BBQ is included in the plugin "blacklist". That means, when some PHP scanner looks at BBQ and finds some known bad strings, it just means that the scanner has discovered BBQ's list of blocked terms. In other words, BBQ contains static strings of non-functional text, in order to match and block malicious requests to your site. I hope this makes sense, feel free to [contact me](https://plugin-planet.com/support/#contact) if I may provide any further infos.
+If some PHP scanner is reporting an error or bad string in BBQ, it's a false positive and safe to ignore. Why? Because the PHP checker is finding the static strings/patterns that BBQ uses to identify and block bad requests. In other words, the PHP scanner is finding a static string thinking it is live code. It's not. If possible, please take a moment to report this to the developers of your PHP scanner. They should be happy to improve the accuracy and quality of their plugin. [More info](https://wordpress.org/support/topic/on-php-checker-results/).
 
 
-**Do I need WordPress to run BBQ?**
+**Can I use BBQ and 7G/8G Firewall at the same time?**
 
-Nope! BBQ is available in the following flavors:
+__Full question:__ "Except most of the rules overlapping, is it counter productive (site slowing down for example, potential conflicts, bugs) or is there any risks using 7G/8G Firewall + BBQ at the same time?" 
 
-* [BBQ Free - WordPress Plugin](https://wordpress.org/plugins/block-bad-queries/)
-* [BBQ Pro - WordPress Plugin](https://plugin-planet.com/bbq-pro/)
-* [BBQ Standalone PHP Script](https://perishablepress.com/block-bad-queries/#bbq-php-script)
-
-So you can check out the Standalone PHP Script for sites that are not running WordPress.
-
-
-**Can I use BBQ and 6G/7G Firewall at the same time?**
-
-__Full question:__ "Except most of the rules overlapping, is it counter productive (site slowing down for example, potential conflicts, bugs) or is there any risks using 6G/7G Firewall + BBQ at the same time?" 
-
-__Answer:__ It's fine to run both BBQ and 6G/7G Firewall at the same time. Both firewalls are super fast, so they won't slow things down. In other words the two firewalls play well together. The only downside is that some of the rules will be redundant, but there should be no negative impact on performance. The upside is that you get extra protection when using both, as there are variations in the firewall rules and patterns, etc.
-
-
-**My PHP checker found something?**
-
-If you are using some PHP checker that's reporting an error or bad string in BBQ, it's a false positive and safe to ignore. Why? Because the PHP checker is finding the static strings/patterns that BBQ uses to identify and block bad requests. In other words, your PHP checker is finding a static string thinking it is live code. It's not. If possible, please take a moment to report this to the developers of your PHP checker. They should be happy to improve the accuracy and quality of their plugin. [More info](https://wordpress.org/support/topic/on-php-checker-results/).
+__Answer:__ It's fine to run both BBQ and 7G/8G Firewall at the same time. Both firewalls are super fast, so they won't slow things down. In other words the two firewalls play well together. The only downside is that some of the rules will be redundant, but there should be no negative impact on performance. The upside is that you get extra protection when using both, as there are variations in the firewall rules and patterns, etc.
 
 
 **How to enable logging?**
@@ -257,312 +268,17 @@ Send any questions or feedback via my [contact form](https://plugin-planet.com/s
 
 If you like BBQ, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/block-bad-queries/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+> 🔥 For stronger firewall protection and powerful features, check out [BBQ Pro &raquo;](https://plugin-planet.com/bbq-pro/)
 
-**2023/03/03**
 
-* Adds action hook `bbq_response`
-* Adds filter hook `bbq_count_plugin_path`
-* Adds button to test firewall active
-* Streamlines firewall functionality
-* Tweaks styles on plugin settings page
-* Appends version number to CSS/JS URLs
-* Improves logic when calling `get_current_screen()`
-* Adds rate and support links to plugin settings page
-* Adds `bbq_long_req_length` filter for long-request length
-* Displays blocked count on settings screen (when [enabled](https://perishablepress.com/bbq-firewall-count-blocked-requests/))
-* Updates [whitelist/blacklist addons](https://perishablepress.com/bbq-whitelist-blacklist/)
-* Updates [customize addon](https://perishablepress.com/customize-bbq-firewall/)
-* Adds plugin screenshots on settings page
-* Generates new translation template
-* Tests on WordPress 6.1 + 6.2 (beta)
-* Tests on PHP 8.1 and 8.2
+**2026/11/06**
 
-**2022/10/02**
+* Checks plugin with Plugin Check
+* Improves security of core functions
+* Improves security of plugin settings
+* Improves security of internal redirects
+* Updates plugin settings page
+* Tests on WordPress 7.2
 
-* Adds custom footer text to plugin settings
-* Improves plugin documentation
-* Updates translation template
-* Tests on WordPress 6.1
 
-**2022/05/17**
-
-* Removes `.inc` from firewall patterns
-* Tests on WordPress 6.0
-
-**2022/01/22**
-
-* Disables POST data scanning by default
-* Tests on WordPress 5.9
-
-**2022/01/18**
-
-* Refactors for improved performance
-* Improves checking of POST requests
-* Adds filter hook `post_items`
-* Adds filter hook `bbq_post_scanning`
-* Adds `/.env` to Request URI patterns
-* Adds `c99.php` to Request URI patterns
-* Updates [blacklist](https://perishablepress.com/bbq-whitelist-blacklist/) and [customize](https://perishablepress.com/customize-bbq-firewall/) addons
-* Improves loading of translations
-* Updates some links to external resources
-* Changes minimum required WP version to 4.6
-* Tests on WordPress 5.9
-
-**2021/07/19**
-
-* Removes `ambien` from referrer patterns
-* Tests on WordPress 5.8
-
-**2021/02/11**
-
-* Removes `zune` pattern from user agents
-* Removes `ninja` pattern from  user agents
-* Tests on WordPress 5.7
-
-**2020/12/09**
-
-* Tweaks query string pattern for optimal matching
-* Further tests on WordPress 5.6
-
-**2020/12/08**
-
-* Removes `order` pattern from Query String rules
-* Removes `ahrefs` pattern from User Agent rules
-
-**2020/11/23**
-
-* Removes `python` from the User Agent rules
-* Adds filter for URI long-request blocking
-* Adds filter for enabling logging of blocked requests
-* Releases [customize plugin](https://perishablepress.com/customize-bbq-firewall/) to change default functionality
-* Further tests on WordPress 5.6
-
-**2020/11/16**
-
-* Improves XSS protection
-* Improves logic of `bbq_core()`
-* Integrates 7G patterns to firewall rules
-* Removes some redundant firewall patterns
-* Adds protection against excessive characters
-* Adds logging functionality (disabled by default)
-* Adds filter hooks to customize blocked response
-* Replaces `guangxiymcd` with `www\.(.*)\.cn`
-* Changes plugin name to "BBQ Firewall"
-* Updates default translation template
-* Updates/refines readme.txt
-* Tests on PHP 7.4 and 8.0
-* Tests on WordPress 5.6
-
-**2020/08/11**
-
-* Replaces `guangxiymcd` with wildcard match `www.(.*).cn`
-* Refines readme/documentation
-* Tests on WordPress 5.5
-
-**2020/07/06**
-
-* Adds `guangxiymcd` to Request URI and Query String patterns
-* Tests on WordPress 5.4 + 5.5 (alpha)
-
-**2020/03/19**
-
-* Tests on WordPress 5.4
-
-**2019/11/09**
-
-* Changes to `plugins_url()` for `BBQ_URL` constant
-* Tests on WordPress 5.3
-
-**2019/09/02**
-
-* Updates some links to https
-* Tests on WordPress 5.3 (alpha)
-
-**2019/05/01**
-
-* Bumps [minimum PHP version](https://codex.wordpress.org/Template:Server_requirements) to 5.6.20
-* Adds activation check if BBQ Pro is active
-* Updates default translation template
-* Tests on WordPress 5.2
-
-**2019/03/11**
-
-* Improves function `bbq_action_links()`
-* Refines plugin settings screen UI
-* Generates new default translation template
-* Tests on WordPress 5.1 and 5.2 (alpha)
-
-**2019/02/20**
-
-* Tests on WordPress 5.1
-
-**2018/11/17**
-
-* Adds homepage link to Plugins screen
-* Updates default translation template
-* Tests on WordPress 5.0
-
-**2018/08/21**
-
-* Removes `.tar` from Request URI patterns
-* Adds `rel="noopener noreferrer"` to all [blank-target links](https://perishablepress.com/wordpress-blank-target-vulnerability/)
-* Updates GDPR blurb and donate link
-* Regenerates default translation template
-* Further tests on WP 4.9 and 5.0 (alpha)
-
-**2018/05/11**
-
-* Adds `xrumer` to blocked query strings and request URIs
-* Adds `indoxploi` to blocked query strings and request URIs
-* Generates new translation template
-* Tests on WordPress 5.0
-
-**2017/11/01**
-
-* Updates readme.txt :)
-* Tests on WordPress 4.9
-
-**2017/10/19**
-
-* Changes `\/\.tar` to `\.tar` in Request patterns
-* Changes `\/\.bash` to `\.bash` in Request patterns
-* Adds new User Agent patterns: `shellshock`, `md5sum`, `\/bin\/bash`
-* Adds new Request patterns: `@@`, `@eval`, `\/file\:`, `\/php\:`, `\.cmd`, `\.bat`, `\.htacc`, `\.htpas`, `\.pass`, `usr\/bin\/perl`, `var\/lib\/php`, `wp-config\.php`
-* Adds new Query String patterns: `@@`, `\(0x`, `0x3c62723e`, `\(\)\}`, `\:\;\}\;`, `\;\!--\=`, `@eval`, `eval\(`, `base64_`, `UNION(.*)SELECT`, `\/config\.`, `\/wwwroot`, `\/makefile`, `\$_session`, `\$_request`, `\$_env`, `\$_server`, `\$_post`, `\$_get`, `phpinfo\(`, `shell_exec\(`, `file_get_contents`, `allow_url_include`, `disable_functions`, `auto_prepend_file`, `open_basedir`, `(benchmark|sleep)(\s|%20)*\(`
-* Tests on WordPress 4.9
-
-**2017/07/30**
-
-* Changed menu item name to "BBQ Firewall"
-* Tests on WordPress 4.9 (alpha)
-
-**2017/03/22**
-
-* Adds plugin settings page
-* Adds French translation (thanks to Bouzin)
-* Generates new default translation template
-* Tests on WordPress version 4.8
-
-**2016/11/14**
-
-* Replaces `esc_html` with `esc_attr` for link title attributes
-* Changes stable tag from trunk to latest version
-* Adds `&raquo;` to rate this plugin link
-* Updates URL for rate this plugin link
-* Moves "Go Pro" link to action links
-* Renames action/meta link functions
-* Updates default translation template
-* Tests on WordPress version 4.7 (beta)
-
-**2016/08/10**
-
-* Added translation support
-* Added plugin icons and larger banner
-* General fine-tuning and testing
-* Tested on WordPress 4.6
-
-**2016/03/28**
-
-* Removed `\:\/\/` from Request URI and Query String patterns (see [this thread](https://wordpress.org/support/topic/redirection-blocked))
-* Added `(benchmark|sleep)(\s|%20)*\(` to Request URI patterns (thanks to [smitka](https://wordpress.org/support/topic/idea-better-sqli-filter))
-* Tested on WordPress 3.5 beta
-
-**2015/11/07**
-
-* Added `\.php\([0-9]+\)`, `__hdhdhd.php` to URI patterns (Thanks to [George Lerner](https://www.glerner.com/))
-* Added `acapbot`, `semalt` to User Agent patterns (Thanks to [George Lerner](https://www.glerner.com/))
-* Replaced `UNION.*SELECT` with `UNION(.*)SELECT` in Request URI patterns
-* Added `morfeus`, `snoopy` to User Agent patterns
-* Refactored redirect/exit functionality
-* Renamed `rate_bbq()` to `bbq_links()`
-* Tested with WordPress 4.4 beta
-
-**2015/08/08**
-
-* Tested on WordPress 4.3
-* Updated minimum version requirement
-* Highlighted Pro link on Plugins screen
-
-**2015/06/24**
-
-* Replaced `UNION\+SELECT` with `UNION.*SELECT`
-* Added `wp-config.php` to query-string patterns
-* Added plugin link to [BBQ Pro](https://plugin-planet.com/bbq-pro/)
-* Testing on WP 4.3 (alpha)
-
-**2015/05/07**
-
-* Tested with WP 4.2 and 4.3 (alpha)
-* Replaced some `http` with `https` in readme.txt
-
-**2015/03/14**
-
-* introduce `bbq_core()`
-* tested on latest WP
-* tightened up code
-
-**2014/09/22**
-
-* tested on latest version of WordPress (4.0)
-* retested on Multisite
-* increased minimum version requirement to WP 3.7
-
-**2014/03/05**
-
-* Bugfix: added conditional checks for empty variables
-
-**2014/01/23**
-
-* tested on latest version of WordPress (3.8)
-* added link to rate plugin
-
-**2013/11/03**
-
-* removed `?>` from script
-* added optional line for blocking long URLs
-* added line to prevent direct access to BBQ script
-* added `\;Nt\.`, `\=Nt\.`, `\,Nt\.` to request URI items
-* tested on latest version of WordPress (3.7)
-
-**2013/07/07**
-
-* replaced `Nt\.` with `\/Nt\.` (resolves comment editing/approval issue)
-
-**2013/07/05**
-
-* removed `https\:` (from previous version)
-* replaced `\/https\/` with `\/https\:`
-* replaced `\/http\/` with `\/http\:`
-* replaced `\/ftp\/` with `\/ftp\:`
-
-**2013/07/04**
-
-* removed block for `jakarta` in user-agents
-* removed `union` from query strings
-* added to request-URI: `\%2Flocalhost`, `Nt\.`, `https\:`, `\.exec\(`, `\)\.html\(`, `\{x\.html\(`, `\(function\(`
-* resolved PHP Notice "Undefined Index" via `isset()`
-
-**2013/01/03**
-
-* removed block for `CONCAT` in request-URI
-* removed block for `environ` in query-string
-* removed block for `%3C` and `%3E` in query-string
-* removed block for `%22` and `%27` in query-string
-* removed block for `[` and `]` in query-string (to allow unsafe characters used in WordPress)
-* removed block for `?` in query-string (to allow unsafe character used in WordPress)
-* removed block for `:` in query-string (to allow unsafe character used by Google)
-* removed block for `libwww` in user-agents (to allow access to Lynx browser)
-
-**2012/11/08**
-
-* Removed `:` match from query string (Google disregards encoding)
-* Removed `scanner` from query string from query string match
-* Streamlined source code for better performance (thanks to juliobox)
-
-**Older versions**
-
-* 2012/10/27 - Disabled check for long strings, disabled check for scanner
-* 2012/10/26 - Rebuilt plugin using 5G/6G technology
-* 2011/02/21 - Updated readme.txt file
-* 2009/12/30 - Added check for admin users
-* 2009/12/30 - Additional request strings added
+Full changelog @ [https://plugin-planet.com/wp/changelog/block-bad-queries.txt](https://plugin-planet.com/wp/changelog/block-bad-queries.txt)
